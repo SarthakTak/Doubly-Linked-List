@@ -1,0 +1,77 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+// Node structure
+struct Node {
+    int data;
+    struct Node *prev, *next;
+};
+
+struct Node *head = NULL;
+
+// Insert at end
+void insertEnd(int x) {
+    struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = x;
+    newNode->next = NULL;
+
+    if (head == NULL) {
+        newNode->prev = NULL;
+        head = newNode;
+        return;
+    }
+
+    struct Node *temp = head;
+    while (temp->next != NULL) temp = temp->next;
+
+    temp->next = newNode;
+    newNode->prev = temp;
+}
+
+// Delete from end
+void deleteEnd() {
+    if (head == NULL) {
+        printf("List is empty!\n");
+        return;
+    }
+    struct Node *temp = head;
+    if (temp->next == NULL) {
+        printf("Deleted: %d\n", temp->data);
+        free(temp);
+        head = NULL;
+        return;
+    }
+    while (temp->next != NULL) temp = temp->next;
+
+    printf("Deleted: %d\n", temp->data);
+    temp->prev->next = NULL;
+    free(temp);
+}
+
+// Display list
+void display() {
+    struct Node *temp = head;
+    if (temp == NULL) {
+        printf("List is empty!\n");
+        return;
+    }
+    printf("Doubly Linked List: ");
+    while (temp != NULL) {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+// Main function
+int main() {
+    insertEnd(10);
+    insertEnd(20);
+    insertEnd(30);
+    display();
+
+    deleteEnd();
+    display();
+
+    return 0;
+}
